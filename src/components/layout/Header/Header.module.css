@@ -1,4 +1,73 @@
+/*Desktop first method*/
+
 .header {
     width: 100%;
+    /* padding: clamp(1rem, 0.75rem + 1.042vw, 2rem) 0; */
+    position: relative;
 }
 
+.burger {
+    height: 32px;
+    width: 32px;
+}
+
+.burger input[type="checkbox"] {
+    display: none;
+}
+
+.icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+    cursor: pointer;
+}
+
+.icon span {
+    display: block;
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    border-radius: 3px;
+    opacity: 1;
+    left: 0;
+    transform:  rotate(0deg);
+    transition: 300ms ease-in-out;
+    background: #000;
+}
+
+.icon .line:nth-child(1) {
+    top: 33%;
+}
+
+.icon .line:nth-child(2) {
+    top: 67%;
+}
+
+input[type="checkbox"]:checked + .icon .line:nth-child(1) {
+    top: 50%;
+    transform: rotate(45deg);
+}
+
+input[type="checkbox"]:checked + .icon .line:nth-child(2) {
+    top: 50%;
+    transform: rotate(-45deg);
+}
+
+.header_nav {
+    max-height: 0px;
+    overflow: hidden;
+    transition: max-height 700ms ease-out;
+}
+
+.header:has(.burger input[type="checkbox"]:checked) .header_nav {
+    max-height: 200px;
+    transition: max-height 700ms ease-out;
+}
+
+/*Нет встроенного класса */
+@media(min-width: 768px) {
+    .header_nav {
+        max-height: 200px;
+    }
+}
